@@ -1,0 +1,4 @@
+numpy
+pillow
+rawpy
+google-genai

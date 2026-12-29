@@ -1,0 +1,26 @@
+# Dados locais, fotografias e projetos pessoais
+Projetos/
+config.json
+presets_pessoais.json
+registo_studio.txt
+endereco.txt
+
+# Ficheiros RAW e exportações locais
+*.nef
+*.NEF
+*.arw
+*.ARW
+*.awr
+*.AWR
+*.dng
+*.DNG
+*.tif
+*.tiff
+
+# Python & SO
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

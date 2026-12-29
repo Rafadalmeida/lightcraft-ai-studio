@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightCraft AI Studio · RAW &amp; Impressão Pro</title>
+<style>
+:root{
+  --bg0:#0c0d11; --bg1:#13161d; --card:rgba(255,255,255,.042); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09); --txt:#f1f3f7; --mut:#9ca6b8; --dim:#667085;
+  --gold:#f5b041; --gold2:#d9822b; --sky:#58b8ff; --coral:#ff756b; --ok:#54e09b;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--txt);
+  background:radial-gradient(1100px 680px at 88% -12%,rgba(245,176,65,.12),transparent 60%),
+             radial-gradient(850px 580px at -8% 110%,rgba(88,184,255,.11),transparent 60%),
+             linear-gradient(180deg,var(--bg1),var(--bg0));
+  overflow:hidden;font-size:13.8px;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:265px 1fr;height:100vh}
+.side{border-right:1px solid var(--line);padding:18px 15px;display:flex;flex-direction:column;gap:14px;
+  background:linear-gradient(180deg,rgba(12,13,17,.78),rgba(12,13,17,.35));backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:11px;padding:0 4px 4px}
+.logo b{font-size:15.2px;letter-spacing:.2px}
+.logo small{display:block;color:var(--mut);font-size:11.2px;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;
+  color:var(--mut);transition:.15s}
+.nav button:hover{background:var(--card);color:var(--txt)}
+.nav button.on{background:linear-gradient(90deg,rgba(245,176,65,.18),rgba(245,176,65,.03));color:var(--txt);
+  box-shadow:inset 2px 0 0 var(--gold)}
+.nav .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:650;
+  border:1px solid var(--line);flex:none}
+.nav button.on .n{border-color:var(--gold);color:var(--gold)}
+.nav button.feito .n{background:var(--gold);border-color:var(--gold);color:#1f1302}
+.nav .t{display:flex;flex-direction:column;line-height:1.22}
+.nav .t small{font-size:11.2px;color:var(--dim)}
+.side h4{margin:4px 8px 0;font-size:10.8px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);font-weight:600}
+.recentes{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0;flex:1}
+.rec{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:10px}
+.rec:hover{background:var(--card)}
+.rec .th{width:46px;height:32px;border-radius:6px;background:#1b1f29 center/cover;flex:none;border:1px solid var(--line)}
+.rec .nm{font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:162px}
+.rec small{display:block;color:var(--dim);font-size:10.8px}
+.side .rodape{font-size:11px;color:var(--dim);padding:0 8px}
+
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.topo{display:flex;align-items:center;justify-content:space-between;padding:15px 26px;border-bottom:1px solid var(--line)}
+.topo h1{margin:0;font-size:19.5px;font-weight:600}
+.topo .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);
+  border:1px solid var(--line);font-size:12.3px;color:var(--mut)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.run i{background:var(--gold);box-shadow:0 0 0 4px rgba(245,176,65,.18);animation:pulse 1.2s infinite}
+.pill.ok i{background:var(--ok)}
+@keyframes pulse{50%{opacity:.4}}
+
+.conteudo{flex:1;overflow:auto;padding:22px 26px 52px}
+.sec{display:none;max-width:1320px;animation:fade .2s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+
+.grid{display:grid;gap:15px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:15px}
+@media(max-width:1120px){.g3,.g4{grid-template-columns:1fr 1fr}.g2,.cols{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px 19px}
+.card h3{margin:0 0 4px;font-size:14.8px;font-weight:600}
+.card p.d{margin:0 0 12px;color:var(--mut);font-size:12.6px;line-height:1.5}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;
+  background:linear-gradient(120deg,rgba(245,176,65,.14),rgba(88,184,255,.08) 65%,rgba(255,255,255,.02))}
+.hero h2{margin:0 0 6px;font-size:20px}
+.hero p{margin:0;color:var(--mut);max-width:640px;line-height:1.55}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);cursor:pointer;transition:.15s;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.11)}
+.btn.p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1f1202;border:0;font-weight:650;
+  box-shadow:0 6px 22px -8px rgba(245,176,65,.55)}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.sky{background:linear-gradient(135deg,#66c2ff,#3598e6);color:#061826;border:0;font-weight:650}
+.btn.on{border-color:var(--gold);background:rgba(245,176,65,.16);color:#ffdca0}
+.btn.lg{padding:11px 19px;font-size:14.2px}
+.btn.s{padding:6px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+.linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.esp{flex:1}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.chip{padding:5px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.chip b{color:var(--txt);font-weight:600}
+.tag{font-size:10.8px;padding:2px 7px;border-radius:6px;background:rgba(245,176,65,.14);color:var(--gold);font-weight:500}
+.tag.ok{background:rgba(84,224,155,.14);color:var(--ok)}
+.tag.sky{background:rgba(88,184,255,.15);color:var(--sky)}
+.tag.err{background:rgba(255,117,107,.15);color:var(--coral)}
+.tag.m{background:rgba(255,255,255,.07);color:var(--mut)}
+
+input[type=text],input[type=password],input[type=number],select,textarea{
+  width:100%;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.3);outline:none}
+select option{background:#151821;color:#f1f3f7}
+input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:70px;resize:vertical;line-height:1.45}
+label.f{display:block;font-size:11.8px;color:var(--mut);margin:9px 0 4px}
+
+.campo{margin-bottom:11px}
+.campo .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.campo .top span{font-size:12.3px}
+.campo .top em{font-style:normal;color:var(--gold);font-weight:600;font-size:12px;font-variant-numeric:tabular-nums}
+.campo small{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;cursor:pointer}
+.sw span{font-size:12.8px}.sw small{display:block;color:var(--dim);font-size:11px}
+.sw input{appearance:none;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.13);position:relative;cursor:pointer;transition:.2s;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--gold)}
+.sw input:checked::after{left:19px}
+
+.seg{display:inline-flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:6px 11px;border-radius:7px;font-size:12.3px;color:var(--mut)}
+.seg button.on{background:var(--card2);color:var(--txt)}
+
+.tabela{width:100%;border-collapse:collapse;font-size:12.5px}
+.tabela th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:7px 9px;border-bottom:1px solid var(--line)}
+.tabela td{padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045)}
+
+.prog{margin-top:10px}
+.barra{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:999px;transition:width .35s}
+.etapa{display:flex;justify-content:space-between;margin:8px 0 0;font-size:12.4px;color:var(--mut)}
+.log{margin-top:10px;max-height:195px;overflow:auto;background:rgba(0,0,0,.35);border-radius:9px;padding:10px 12px;
+  font-family:Consolas,"Cascadia Mono",monospace;font-size:11.3px;color:#cbd2df;white-space:pre-wrap;display:none}
+.log.on{display:block}
+.stat{padding:14px 16px}
+.stat .v{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--mut);font-size:12px;margin-top:2px}
+.vazio{padding:36px;text-align:center;color:var(--mut)}
+.vazio b{display:block;color:var(--txt);font-size:15px;margin-bottom:4px}
+code{font-family:Consolas,monospace;font-size:11.6px;color:#ffdca0}
+
+/* Darkroom Revisão Antes/Depois + Histograma + Lupa 1:1 */
+.rev-wrap{display:grid;grid-template-columns:285px 1fr 325px;gap:13px;align-items:start}
+@media(max-width:1200px){.rev-wrap{grid-template-columns:240px 1fr}}
+.foto-lista{max-height:74vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.fitem{all:unset;cursor:pointer;display:grid;grid-template-columns:62px 1fr;gap:9px;align-items:center;padding:7px;
+  border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.025)}
+.fitem:hover{background:var(--card2)}
+.fitem.on{border-color:var(--gold);background:rgba(245,176,65,.09)}
+.fitem img{width:62px;height:44px;object-fit:cover;border-radius:6px;background:#191c24}
+.fitem .fn{font-size:12.3px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:182px}
+.fitem small{display:block;font-size:10.8px;color:var(--mut);margin-top:2px}
+
+.ba-box{position:relative;width:100%;aspect-ratio:3/2;background:#0a0b0e;border-radius:12px;overflow:hidden;border:1px solid var(--line);user-select:none;transition:background .2s}
+.ba-box.neutro18{background:#6e6e6e;padding:12px}
+.ba-box.lupa-ativa{cursor:zoom-in}
+.ba-stage{position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px}
+.ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ba-before-wrap{position:absolute;inset:0;overflow:hidden}
+.ba-div{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 8px rgba(0,0,0,.7);pointer-events:none}
+.ba-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;
+  background:var(--gold);color:#1f1202;display:grid;place-items:center;font-weight:700;font-size:12px;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.ba-lbl{position:absolute;top:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.65);font-size:11.2px;color:#fff;pointer-events:none}
+.ba-lbl.l{left:10px}.ba-lbl.r{right:10px}
+
+/* Lupa 1:1 Modal Overlay */
+.lupa-pop{position:absolute;inset:12px;background:rgba(12,13,17,.96);border:1px solid var(--gold);border-radius:11px;
+  display:flex;flex-direction:column;z-index:20;box-shadow:0 18px 50px rgba(0,0,0,.75)}
+.lupa-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.2px}
+.lupa-body{flex:1;display:grid;place-items:center;overflow:hidden;padding:8px;background:#595959}
+.lupa-body img{max-width:100%;max-height:100%;image-rendering:pixelated;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+
+/* Histograma RGB */
+.hist-box{background:rgba(0,0,0,.36);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:11px}
+.hist-box canvas{width:100%;height:74px;display:block;border-radius:5px}
+.hist-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:5px}
+
+.sliders-panel{max-height:78vh;overflow:auto;padding-right:4px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(18px);background:#252116;border:1px solid rgba(245,176,65,.45);
+  padding:11px 18px;border-radius:11px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;box-shadow:0 10px 35px rgba(0,0,0,.5);z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.oculto{display:none!important}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);border-radius:9px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5b041"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs>
+        <rect width="34" height="34" rx="10" fill="url(#lg)"/>
+        <circle cx="17" cy="17" r="7" stroke="#1f1202" stroke-width="2.4" fill="none"/>
+        <circle cx="17" cy="17" r="2.6" fill="#1f1202"/></svg>
+      <div><b>LightCraft AI Studio</b><small>Nikon Z50 · Sony A7 IV · Impressão Pro</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-s="projeto" class="on"><span class="n">1</span><span class="t">Pasta &amp; Câmaras<small>NEF, ARW/AWR, AI &amp; CLI</small></span></button>
+      <button data-s="direto"><span class="n">⚡</span><span class="t">Conversão Direta<small>RAW 16-bit → Impressão 300 DPI</small></span></button>
+      <button data-s="analise"><span class="n">2</span><span class="t">Análise AI (Opcional)<small>métricas RAW + Gemini Vision</small></span></button>
+      <button data-s="revisao"><span class="n">3</span><span class="t">Rever &amp; Darkroom<small>Oklab, histograma e lupa 1:1</small></span></button>
+      <button data-s="aplicar"><span class="n">4</span><span class="t">Exportar &amp; LightCraft<small>Impressão 4:4:4, TIFF 16b, XMP</small></span></button>
+    </nav>
+    <h4>Lotes recentes</h4>
+    <div class="recentes" id="recentes"></div>
+    <div class="rodape">Originais RAW nunca são alterados.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topo">
+      <div><h1 id="titulo">Estúdio RAW &amp; Impressão Fotográfica</h1><div class="sub" id="subtitulo">Revelação 16-bit Dual-Illuminant + Oklab para Nikon Z50 (.NEF) e Sony Alpha 7 IV (.ARW)</div></div>
+      <div class="linha"><span class="pill" id="pill"><i></i><span>Pronto</span></span></div>
+    </header>
+
+    <div class="conteudo">
+      <!-- 1 PASTA & CÂMARAS -->
+      <section class="sec on" id="s-projeto">
+        <div class="card hero">
+          <div>
+            <h2>Revelação Natural &amp; Tratamento AI para Impressão Perfeita</h2>
+            <p>Deteta automaticamente ficheiros da <b>Nikon Z50 (.NEF)</b> e <b>Sony Alpha 7 IV (.ARW / .AWR)</b> a 16 bits lineares. Podes converter diretamente para impressão a <b>300 DPI Chroma 4:4:4</b> num só clique ou usar a análise híbrida AI + Darkroom.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn p lg" onclick="escolherPastaFotos()">Escolher pasta de fotos…</button>
+            <label style="font-size:12px;color:var(--mut);cursor:pointer;display:flex;gap:6px;align-items:center">
+              <input type="checkbox" id="chkRec"> Incluir subpastas (ex.: cartões SD)
+            </label>
+          </div>
+        </div>
+
+        <div id="fotosBox" class="oculto" style="margin-top:15px">
+          <div class="card">
+            <div class="linha">
+              <div style="flex:1;min-width:210px">
+                <label class="f" style="margin-top:0">Nome do lote / projeto</label>
+                <input type="text" id="nomeProj">
+              </div>
+              <div class="chips" id="chipsFotos" style="margin:18px 0 0"></div>
+              <div class="linha" style="margin-top:18px">
+                <button class="btn sky" onclick="ir('direto')">⚡ Conversão Direta p/ Impressão →</button>
+                <button class="btn p" onclick="ir('analise')">✨ Análise AI &amp; Darkroom →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:15px">
+          <div class="card">
+            <div class="linha"><h3 style="margin:0">Inteligência Artificial (Gemini Vision)</h3><span class="esp"></span><span id="aiBadge"></span></div>
+            <p class="d" style="margin-top:6px">Usada no fluxo de Análise AI (Passo 2) sobre a base RAW calibrada da câmara. Para conversão pura sem AI, usa a aba <b>⚡ Conversão Direta</b>.</p>
+            <label class="f">Modo de análise</label>
+            <select id="modoIA">
+              <option value="hibrido">Híbrida: Física RAW 16-bit + Gemini Vision AI (recomendado)</option>
+              <option value="local">Só análise matemática local em Python (100% offline)</option>
+              <option value="gemini">Só Gemini Vision AI</option>
+            </select>
+            <label class="f">Modelo Gemini</label>
+            <select id="modeloGemini">
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (equilibrado e rápido)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (lotes grandes / económico)</option>
+            </select>
+            <label class="f">Chave Gemini API (opcional)</label>
+            <div class="linha">
+              <input type="password" id="cfgGeminiKey" placeholder="AIza… (guardada localmente em config.json)">
+              <button class="btn s" onclick="guardarConfig()">Guardar</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="linha"><h3 style="margin:0">Ponte LightCraft &amp; Perfil ICC de Prova</h3><span class="esp"></span><span id="lcBadge"></span></div>
+            <p class="d" style="margin-top:6px">A exportação de impressão funciona <b>100% autónoma</b>. A ligação abaixo é opcional caso também queiras enviar ajustes para a biblioteca do LightCraft.</p>
+            <label class="f">Executável <code>lightcraft-cli.exe</code> / <code>lightcraft.exe</code></label>
+            <div class="grid g2">
+              <div class="linha"><input type="text" id="cfgCli" placeholder="lightcraft-cli.exe"><button class="btn s" onclick="escolherExe('lightcraft_cli','Selecionar lightcraft-cli.exe')">…</button></div>
+              <div class="linha"><input type="text" id="cfgGui" placeholder="lightcraft.exe"><button class="btn s" onclick="escolherExe('lightcraft_exe','Selecionar lightcraft.exe')">…</button></div>
+            </div>
+            <label class="f">Biblioteca LightCraft</label>
+            <div class="linha"><input type="text" id="cfgLib"><button class="btn s" onclick="escolherPastaCfg('lightcraft_library','Pasta da biblioteca LightCraft')">Pasta…</button></div>
+            <label class="f">Perfil <code>.ICC</code> do Laboratório/Impressora (opcional, para Soft-Proofing)</label>
+            <div class="linha"><input type="text" id="cfgIccProva" placeholder="Opcional: perfil .icc da impressora ou laboratório…"><button class="btn s" onclick="escolherIccProva()">ICC…</button></div>
+            <div class="linha" style="margin-top:11px">
+              <button class="btn s p" onclick="guardarConfig()">Guardar definições</button>
+              <button class="btn s" id="btnAbrirLC" onclick="abrirLightCraftLive()">Abrir LightCraft (--control)</button>
+            </div>
+            <p class="d" id="lcNota" style="margin:8px 0 0;font-size:11.8px"></p>
+          </div>
+        </div>
+
+        <div id="tabFotosCard" class="card oculto" style="margin-top:15px">
+          <h3>Fotografias e Metadados EXIF Detetados</h3>
+          <div style="max-height:270px;overflow:auto">
+            <table class="tabela"><thead><tr><th>Ficheiro</th><th>Câmara &amp; Disparo (EXIF Real)</th><th>Cena</th><th>Data Real</th><th>Tamanho</th></tr></thead>
+              <tbody id="tabFotos"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⚡ CONVERSÃO DIRETA RAW -> IMPRESSÃO (1 CLIQUE) -->
+      <section class="sec" id="s-direto">
+        <div class="cols">
+          <div class="card">
+            <h3>⚡ Conversão Direta RAW → Impressão Mastering</h3>
+            <p class="d">Revela todos os ficheiros da <b>Nikon Z50 (.NEF)</b> e <b>Sony Alpha 7 IV (.ARW / .AWR)</b> em luz linear a 16 bits com calibração <i>Dual-Illuminant</i> (2856K–6504K), espaço percetual <b>Oklab</b>, limpeza de ruído guiada pelo ISO e nitidez física para papel.</p>
+
+            <label class="f">Pasta de origem (fotografias RAW / JPEG)</label>
+            <div class="linha">
+              <input type="text" id="dirPastaOrigem" placeholder="Escolhe a pasta com os ficheiros NEF / ARW…">
+              <button class="btn s" onclick="escolherPastaFotos()">Escolher origem…</button>
+            </div>
+
+            <label class="f">Pasta de saída (escolhe onde queres gravar as fotos para impressão)</label>
+            <div class="linha">
+              <input type="text" id="dirPastaSaida" placeholder="Clica em 'Escolher destino…' para definir outra pasta">
+              <button class="btn s p" onclick="escolherPastaSaida('dirPastaSaida')">Escolher destino…</button>
+            </div>
+
+            <div class="grid g2" style="margin-top:6px">
+              <div>
+                <label class="f">Calibração Colorimétrica de Câmara</label>
+                <select id="dirCamMode">
+                  <option value="AUTO">Automático por EXIF (Nikon Z50 + Sony Alpha 7 IV) [Recomendado]</option>
+                  <option value="NIKON_Z50">Forçar Perfil Nikon Z50 (.NEF)</option>
+                  <option value="SONY_A7IV">Forçar Perfil Sony Alpha 7 IV (.ARW)</option>
+                  <option value="NEUTRAL">Linear Neutro Puro (Sem Curva Base)</option>
+                </select>
+              </div>
+              <div>
+                <label class="f">Formato &amp; Profundidade</label>
+                <select id="dirFormato">
+                  <option value="jpg">JPEG Mastering (300 DPI · Chroma 4:4:4 · Dither TPDF)</option>
+                  <option value="tif">TIFF 16-bit Sem Perdas (300 DPI · Fine-Art)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Parâmetros de Papel &amp; Pré-Impressão</h3>
+            <p class="d">Ajusta a nitidez física de luminância e a gestão de cor ICC ao teu destino de impressão.</p>
+
+            <label class="f">Espaço de Cor (Perfil ICC Incorporado)</label>
+            <select id="dirColorSpace">
+              <option value="sRGB">sRGB IEC61966-2.1 (Laboratórios Fotográficos &amp; Álbuns — Recomendado)</option>
+              <option value="AdobeRGB">Adobe RGB 1998 (Impressoras Profissionais Fine-Art / Jato de Tinta)</option>
+            </select>
+
+            <div class="grid g2">
+              <div>
+                <label class="f">Superfície do Papel (Nitidez Física)</label>
+                <select id="dirPapel">
+                  <option value="lustre">Papel Lustre / Satin / Pearl (Recomendado)</option>
+                  <option value="brilho">Papel Brilho / Glossy</option>
+                  <option value="mate">Papel Mate / Algodão Fine-Art</option>
+                  <option value="otica">Ótica Pura (Sem compensação de papel)</option>
+                  <option value="off">Desligada</option>
+                </select>
+              </div>
+              <div>
+                <label class="f">Dimensão Alvo (Inspeção PPI)</label>
+                <select id="dirTamPapel">
+                  <option value="20x30">20×30 cm / A4 (3:2)</option>
+                  <option value="10x15">10×15 cm (3:2)</option>
+                  <option value="15x20">15×20 cm (4:3)</option>
+                  <option value="30x45">30×45 cm / A3+ (3:2)</option>
+                  <option value="40x60">40×60 cm (3:2)</option>
+                  <option value="50x75">50×75 cm (3:2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid g2" style="margin-top:8px">
+              <div class="campo" style="margin:0">
+                <div class="top"><span>Compensação Global Exposição</span><em id="vDirEv">+0.00 EV</em></div>
+                <input type="range" id="dirEv" min="-1.5" max="1.5" step="0.05" value="0" oninput="vDirEv.textContent=(this.value>=0?'+':'')+parseFloat(this.value).toFixed(2)+' EV'">
+              </div>
+              <div>
+                <label class="f" style="margin-top:0">Qualidade JPEG (4:4:4)</label>
+                <input type="number" id="dirQual" min="90" max="100" value="100">
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label class="sw"><span>Ignorar fotos já convertidas na pasta de destino</span><input type="checkbox" id="dirSkip" checked></label>
+              <label class="sw" style="margin-bottom:0"><span>Remover franjas cromáticas de lente (Defringe CA)</span><input type="checkbox" id="dirDefringe" checked></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:15px">
+          <div class="linha">
+            <div><h3 style="margin:0">Executar Conversão Direta para Impressão</h3>
+              <p class="d" style="margin:0" id="dirResumoInfo">Escolhe a pasta de origem e a pasta de destino para iniciar.</p></div>
+            <span class="esp"></span>
+            <button class="btn" id="btnAbrirSaidaDir" onclick="abrirPastaTexto('dirPastaSaida')">Abrir Pasta de Destino</button>
+            <button class="btn p lg" id="btnConverterDireto" onclick="iniciarConversaoDireta()">⚡ Converter Lote para Impressão</button>
+          </div>
+          <div class="prog oculto" id="progDir"><div class="barra"><i></i></div>
+            <div class="etapa"><span class="et"></span><span class="pc"></span></div>
+            <div class="linha" style="margin-top:8px"><button class="btn s" onclick="toggleLog('logDir')">Mostrar registo detalhado</button></div>
+            <div class="log on" id="logDir"></div></div>
+        </div>
+      </section>
+
+      <!-- 2 ANÁLISE AI -->
+      <section class="sec" id="s-analise">
+        <div class="cols">
+          <div class="card">
+            <h3>Estilo Estético Base</h3>
+            <p class="d">A análise mede sempre a imagem sobre o <b>RAW linear calibrado</b> da Nikon Z50 / Sony A7 IV.</p>
+            <div class="seg" id="segEstilo">
+              <button data-e="impressao_fiel" class="on">Impressão Fiel</button>
+              <button data-e="natural">Natural</button>
+              <button data-e="suave">Retrato Suave</button>
+              <button data-e="vibrante">Paisagem Viva</button>
+              <button data-e="dramatico">Dramático</button>
+            </div>
+            <p class="d" id="estiloDesc" style="margin-top:10px"></p>
+            <label class="f">Perfil Colorimétrico do Sensor</label>
+            <select id="anaCamMode">
+              <option value="AUTO">Automático Dual-Illuminant (Nikon Z50 + Sony Alpha 7 IV)</option>
+              <option value="NIKON_Z50">Forçar Perfil Nikon Z50</option>
+              <option value="SONY_A7IV">Forçar Perfil Sony Alpha 7 IV</option>
+              <option value="NEUTRAL">Linear Neutro Puro</option>
+            </select>
+            <label class="f">Instrução opcional para a Gemini Vision AI</label>
+            <textarea id="instrucaoExtra" placeholder="Ex.: 'protege vestidos brancos para impressão em papel lustre e mantém tons de pele naturais'…"></textarea>
+          </div>
+
+          <div class="card">
+            <h3>Afinação do Equilíbrio</h3>
+            <p class="d">Controla como a AI e a medição física equilibram fotos difíceis (contraluz, sombras ou interiores).</p>
+            <div class="campo">
+              <div class="top"><span>Peso da Gemini Vision AI (modo híbrido)</span><em id="vPesoIA">70%</em></div>
+              <input type="range" id="pesoIA" min="0" max="100" step="5" value="70" oninput="vPesoIA.textContent=this.value+'%'">
+            </div>
+            <div class="campo">
+              <div class="top"><span>Coerência entre fotos seguidas da mesma cena</span><em id="vCoer">35%</em></div>
+              <input type="range" id="coerencia" min="0" max="80" step="5" value="35" oninput="vCoer.textContent=this.value+'%'">
+              <small>Agrupa pelo timestamp EXIF real do ficheiro RAW (.NEF / .ARW).</small>
+            </div>
+            <label class="sw"><span>Ajuste fino automático de Balanço de Brancos</span><input type="checkbox" id="chkWB" checked></label>
+            <label class="sw"><span>Proteger realces para papel fotográfico</span><input type="checkbox" id="chkRealces" checked></label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:15px">
+          <div class="linha">
+            <div><h3 style="margin:0">Analisar Lote RAW / JPEG</h3><p class="d" style="margin:0" id="anaInfo">Escolhe primeiro uma pasta no passo 1.</p></div>
+            <span class="esp"></span>
+            <button class="btn p lg" id="btnAnalisar" onclick="iniciarAnalise()" disabled>Iniciar Análise AI</button>
+          </div>
+          <div class="prog oculto" id="progA"><div class="barra"><i></i></div>
+            <div class="etapa"><span class="et"></span><span class="pc"></span></div>
+            <div class="linha" style="margin-top:8px"><button class="btn s" onclick="toggleLog('logA')">Mostrar detalhes</button></div>
+            <div class="log" id="logA"></div></div>
+        </div>
+
+        <div id="resAnalise" class="oculto" style="margin-top:15px"></div>
+      </section>
+
+      <!-- 3 REVER & DARKROOM -->
+      <section class="sec" id="s-revisao">
+        <div id="revVazio" class="card vazio"><b>Analisa primeiro um lote no Passo 2</b>Ou usa a aba <b>⚡ Conversão Direta</b> se quiseres converter imediatamente com a cor natural da câmara.</div>
+        <div id="revBox" class="rev-wrap oculto">
+          <div class="card" style="padding:11px">
+            <div class="linha" style="margin-bottom:8px">
+              <input type="text" id="filtroFoto" placeholder="Filtrar nome, câmara ou cena…" oninput="desenharListaFotos()">
+            </div>
+            <div class="foto-lista" id="listaFotos"></div>
+          </div>
+
+          <div class="card" style="padding:13px">
+            <div class="linha" style="margin-bottom:9px">
+              <div style="min-width:0;flex:1">
+                <b id="selNome">—</b>
+                <div style="font-size:11.8px;color:var(--mut);margin-top:1px" id="selDiag"></div>
+              </div>
+              <div class="seg" id="segModoBA">
+                <button data-m="antes">Base Câmara</button>
+                <button data-m="split" class="on">Dividir</button>
+                <button data-m="depois">Final</button>
+              </div>
+            </div>
+
+            <div class="linha" style="margin-bottom:9px;gap:6px">
+              <button class="btn s on" id="btnFundo18" onclick="toggleFundo18()" title="Moldura cinzento neutro 18% para avaliação fiel de exposição para papel">Fundo 18%</button>
+              <button class="btn s" id="btnZebras" onclick="toggleZebras()" title="Vermelho = branco sem tinta (>=253) · Azul = preto empastado (<4)">Zebras Papel</button>
+              <button class="btn s" id="btnLupa" onclick="toggleModoLupa()" title="Clica num detalhe da foto para inspecionar o RAW a 100% (1:1) com nitidez de papel">🔍 Lupa 1:1</button>
+              <select id="selSoftProof" style="width:auto;padding:5px 9px;font-size:11.8px" onchange="atualizarPreviewAtual()" title="Simular contraste Dmax do papel no ecrã">
+                <option value="">Ecrã Direto (Sem Prova Papel)</option>
+                <option value="lustre">Prova: Papel Lustre / Satin</option>
+                <option value="brilho">Prova: Papel Brilho</option>
+                <option value="mate">Prova: Papel Mate Algodão</option>
+              </select>
+              <select id="selTamPPI" style="width:auto;padding:5px 9px;font-size:11.8px" onchange="atualizarHistogramaAtual()" title="Verificar PPI real para este formato">
+                <option value="20x30">PPI p/ 20×30 cm</option>
+                <option value="10x15">PPI p/ 10×15 cm</option>
+                <option value="15x20">PPI p/ 15×20 cm</option>
+                <option value="30x45">PPI p/ 30×45 cm</option>
+                <option value="40x60">PPI p/ 40×60 cm</option>
+                <option value="50x75">PPI p/ 50×75 cm</option>
+              </select>
+            </div>
+
+            <div class="ba-box neutro18" id="baBox">
+              <div class="ba-stage" id="baStage">
+                <img id="imgDepois" alt="Depois">
+                <div class="ba-before-wrap" id="baBeforeWrap"><img id="imgAntes" alt="Antes"></div>
+                <div class="ba-div" id="baDiv"><div class="ba-handle">⇄</div></div>
+                <span class="ba-lbl l">RAW Base Calibrado</span>
+                <span class="ba-lbl r">Saída Oklab</span>
+              </div>
+              <div class="lupa-pop oculto" id="lupaPop">
+                <div class="lupa-top">
+                  <span id="lupaInfo">🔍 Inspeção Real 1:1 (100% RAW 16-bit + Nitidez Física)</span>
+                  <button class="btn s" onclick="fecharLupa()">Fechar ✕</button>
+                </div>
+                <div class="lupa-body"><img id="imgLupa" alt="Recorte 1:1"></div>
+              </div>
+            </div>
+
+            <div class="chips" id="selMetricas" style="margin-top:9px"></div>
+            <div id="avisoCortePPI" class="oculto" style="font-size:11.8px;color:var(--gold);margin-top:4px"></div>
+          </div>
+
+          <div class="card sliders-panel">
+            <div class="hist-box">
+              <canvas id="cvHist" width="280" height="74"></canvas>
+              <div class="hist-meta">
+                <span id="hPretos">Sombras &lt;4: 0%</span>
+                <span id="hMed">Mediana: —</span>
+                <span id="hBrancos">Brancos &gt;253: 0%</span>
+              </div>
+            </div>
+
+            <div class="linha" style="margin-bottom:8px">
+              <h3 style="margin:0">Ajustes Oklab</h3>
+              <span class="esp"></span>
+              <button class="btn s" onclick="zerarSlidersCamara()" title="Pôr todos os sliders a zero (fica apenas a calibração natural pura da câmara)">Puro Câmara</button>
+              <button class="btn s" onclick="reporFotoAI()">Repor AI</button>
+            </div>
+            <div id="slidersBox"></div>
+            <div class="linha" style="margin-top:11px;gap:7px">
+              <button class="btn s p" onclick="guardarFotoAtual(false)">Guardar</button>
+              <button class="btn s" onclick="guardarFotoAtual(true)">Copiar p/ Cena</button>
+              <button class="btn s sky" onclick="exportarUmaFotoMastering()">Imprimir só esta…</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 EXPORTAR IMPRESSÃO & LIGHTCRAFT -->
+      <section class="sec" id="s-aplicar">
+        <div id="apVazio" class="card vazio"><b>Analisa primeiro um lote no Passo 2</b>Ou usa a aba <b>⚡ Conversão Direta</b> para converter qualquer pasta diretamente para impressão.</div>
+        <div id="apBox" class="oculto">
+          <div class="cols">
+            <!-- MOTOR 1: MASTERING DE IMPRESSÃO AUTÓNOMO -->
+            <div class="card" style="border-color:rgba(245,176,65,.35)">
+              <div class="linha"><h3 style="margin:0">1. Exportação Mastering para Impressão (Recomendado)</h3><span class="tag ok">16-bit Autónomo</span></div>
+              <p class="d" style="margin-top:5px">Revela cada RAW original a 16 bits com os teus ajustes Oklab, aplica nitidez física do papel e grava a <b>300 DPI Chroma 4:4:4</b>. Funciona mesmo com o LightCraft aberto.</p>
+
+              <label class="f">Pasta de saída (escolhe onde guardar as fotografias finais)</label>
+              <div class="linha">
+                <input type="text" id="expPastaSaida" placeholder="Escolhe a pasta de destino para impressão…">
+                <button class="btn s p" onclick="escolherPastaSaida('expPastaSaida')">Escolher pasta…</button>
+              </div>
+
+              <div class="grid g2">
+                <div>
+                  <label class="f">Formato Mastering</label>
+                  <select id="mstFmt">
+                    <option value="jpg">JPEG 300 DPI · Chroma 4:4:4 (Qualidade 100)</option>
+                    <option value="tif">TIFF 16-bit Sem Perdas · 300 DPI</option>
+                    <option value="png">PNG Sem Perdas · 300 DPI</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f">Espaço de Cor ICC</label>
+                  <select id="mstCS">
+                    <option value="sRGB">sRGB IEC61966-2.1 (Laboratórios)</option>
+                    <option value="AdobeRGB">Adobe RGB 1998 (Fine-Art)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid g2">
+                <div>
+                  <label class="f">Superfície do Papel (Nitidez)</label>
+                  <select id="mstPapel">
+                    <option value="lustre">Papel Lustre / Satin / Pearl</option>
+                    <option value="brilho">Papel Brilho / Glossy</option>
+                    <option value="mate">Papel Mate / Algodão Fine-Art</option>
+                    <option value="otica">Ótica Pura</option>
+                    <option value="off">Desligada</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f">Resolução</label>
+                  <select id="mstSize">
+                    <option value="0">Resolução Máxima do Sensor (Recomendado)</option>
+                    <option value="3840">Lado maior 3840 px (4K)</option>
+                    <option value="2048">Lado maior 2048 px (Web/Prova)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="sw" style="margin-top:12px">
+                <span>Gravar também sidecars <code>.xmp</code> junto aos RAW originais</span>
+                <input type="checkbox" id="chkXmpLado">
+              </label>
+
+              <div class="linha" style="margin-top:10px">
+                <button class="btn p lg" id="btnMastering" onclick="exportarProjetoMastering()">Exportar Lote para Impressão (300 DPI)</button>
+                <button class="btn s" onclick="abrirPastaTexto('expPastaSaida')">Abrir Pasta Destino</button>
+              </div>
+            </div>
+
+            <!-- MOTOR 2: PONTE LIGHTCRAFT -->
+            <div class="card">
+              <div class="linha"><h3 style="margin:0">2. Ponte para o Software LightCraft (Opcional)</h3><span id="lcLockBadge"></span></div>
+              <p class="d" style="margin-top:5px">Envia os ajustes não-destrutivos para o catálogo do LightCraft Desktop ou gera presets <code>.lcpreset</code> / <code>.xmp</code>.</p>
+
+              <label class="f">Modo LightCraft</label>
+              <select id="modoDestino">
+                <option value="biblioteca">Só Biblioteca do LightCraft (edição não-destrutiva)</option>
+                <option value="sidecars">Só gerar Presets (.json / .lcpreset / .xmp) + script .bat</option>
+                <option value="exportar">Renderizar via lightcraft-cli.exe</option>
+                <option value="ambos">Biblioteca LightCraft + Render CLI</option>
+              </select>
+
+              <div class="chips" id="chipsAplicar" style="margin-top:12px"></div>
+              <div class="linha" style="margin-top:12px">
+                <button class="btn" id="btnAplicar" onclick="aplicarLote()">Enviar para LightCraft</button>
+                <button class="btn s" onclick="abrirProjetoSub('')">Pasta do Projeto</button>
+                <button class="btn s" onclick="abrirProjetoSub('presets')">Presets (.xmp/.lcpreset)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:15px">
+            <div class="linha">
+              <div><h3 style="margin:0">Progresso de Exportação</h3><p class="d" style="margin:0" id="apInfo">Escolhe a pasta de saída acima e inicia a exportação.</p></div>
+            </div>
+            <div class="prog oculto" id="progAp"><div class="barra"><i></i></div>
+              <div class="etapa"><span class="et"></span><span class="pc"></span></div>
+              <div class="linha" style="margin-top:8px"><button class="btn s" onclick="toggleLog('logAp')">Mostrar registo detalhado</button></div>
+              <div class="log on" id="logAp"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let estado={config:{},lightcraft:{},projetos:[],estilos:{}}, pastaInfo=null, proj=null, selId=null;
+let estiloAtual='impressao_fiel', polling=null, baModo='split', baPos=0.5, prevTimer=null;
+let zebrasOn=false, lupaModo=false, fundo18On=true;
+
+const SLIDERS=[
+  {k:'light.exposure', t:'Exposição (EV)', min:-3.5, max:3.5, st:0.05, f:v=>(v>=0?'+':'')+v.toFixed(2)+' EV'},
+  {k:'light.contrast', t:'Contraste Oklab', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'light.highlights', t:'Realces (Guided)', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'light.shadows', t:'Sombras (Guided)', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'light.whites', t:'Brancos', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'light.blacks', t:'Pretos', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'wb_shift', t:'Temperatura WB', min:-60, max:60, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'color.tint', t:'Matiz (Tint)', min:-50, max:50, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'color.vibrance', t:'Vibrance (Pele Segura)', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'color.saturation', t:'Saturação Oklab', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+  {k:'effects.clarity', t:'Claridade (Sem Halos)', min:-100, max:100, st:1, f:v=>(v>=0?'+':'')+Math.round(v)},
+];
+
+const api=async(u,d)=>{
+  const r=await fetch(u,d===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({erro:'resposta inválida'}));
+  if(!r.ok&&!j.erro) j.erro='erro '+r.status;
+  return j;
+};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400);}
+function pill(txt,cls){const p=$('#pill');p.className='pill '+(cls||'');p.querySelector('span').textContent=txt;}
+function toggleLog(id){const l=$('#'+id);l.classList.toggle('on');l.scrollTop=l.scrollHeight;}
+function ir(s){$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));$$('.sec').forEach(x=>x.classList.toggle('on',x.id=='s-'+s));}
+$$('#nav button').forEach(b=>b.onclick=()=>ir(b.dataset.s));
+
+$$('#segEstilo button').forEach(b=>b.onclick=()=>{
+  $$('#segEstilo button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); estiloAtual=b.dataset.e;
+  const info=(estado.estilos||{})[estiloAtual];
+  $('#estiloDesc').textContent=info?info.desc:'';
+});
+
+$$('#segModoBA button').forEach(b=>b.onclick=()=>{
+  $$('#segModoBA button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); baModo=b.dataset.m; atualizarSplit();
+});
+
+function toggleFundo18(){
+  fundo18On=!fundo18On;
+  $('#baBox').classList.toggle('neutro18',fundo18On);
+  $('#btnFundo18').classList.toggle('on',fundo18On);
+}
+function toggleZebras(){
+  zebrasOn=!zebrasOn;
+  $('#btnZebras').classList.toggle('on',zebrasOn);
+  atualizarPreviewAtual();
+}
+function toggleModoLupa(){
+  lupaModo=!lupaModo;
+  $('#btnLupa').classList.toggle('on',lupaModo);
+  $('#baBox').classList.toggle('lupa-ativa',lupaModo);
+  if(!lupaModo) fecharLupa();
+  else toast('Clica num detalhe da fotografia (ex.: olhos/rosto) para abrir o recorte RAW 1:1 (100%).');
+}
+function fecharLupa(){
+  $('#lupaPop').classList.add('oculto');
+}
+
+function atualizarSplit(){
+  const bw=$('#baBeforeWrap'), dv=$('#baDiv');
+  if(baModo==='antes'){bw.style.clipPath='inset(0 0 0 0)'; dv.style.display='none';}
+  else if(baModo==='depois'){bw.style.clipPath='inset(0 100% 0 0)'; dv.style.display='none';}
+  else{
+    const pct=Math.round(baPos*100);
+    bw.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+    dv.style.display='block'; dv.style.left=pct+'%';
+  }
+}
+
+(()=>{
+  const stage=$('#baStage'); let drag=false;
+  const move=ev=>{
+    if(!drag||baModo!=='split'||lupaModo) return;
+    const rc=stage.getBoundingClientRect();
+    baPos=Math.max(0.02,Math.min(0.98,(ev.clientX-rc.left)/rc.width));
+    atualizarSplit();
+  };
+  stage.addEventListener('pointerdown',e=>{
+    if(lupaModo){
+      abrirRecorteLupa(e);
+      return;
+    }
+    if(baModo==='split'){drag=true;stage.setPointerCapture(e.pointerId);move(e);}
+  });
+  stage.addEventListener('pointermove',move);
+  stage.addEventListener('pointerup',()=>{drag=false;});
+})();
+
+async function abrirRecorteLupa(ev){
+  const f=fotoAtual(); if(!f||!proj) return;
+  const imgEl=$('#imgDepois');
+  const rc=imgEl.getBoundingClientRect();
+  let nx=(ev.clientX-rc.left)/Math.max(1,rc.width);
+  let ny=(ev.clientY-rc.top)/Math.max(1,rc.height);
+  // Ajusta para as barras object-fit:contain caso a proporção da caixa difira da foto
+  if(f.largura>0 && f.altura>0){
+    const imgRatio=f.largura/f.altura, boxRatio=rc.width/Math.max(1,rc.height);
+    if(imgRatio>boxRatio){
+      const visH=rc.width/imgRatio, padY=(rc.height-visH)/2;
+      ny=(ev.clientY-rc.top-padY)/Math.max(1,visH);
+    }else{
+      const visW=rc.height*imgRatio, padX=(rc.width-visW)/2;
+      nx=(ev.clientX-rc.left-padX)/Math.max(1,visW);
+    }
+  }
+  nx=Math.max(0.0,Math.min(1.0,nx));
+  ny=Math.max(0.0,Math.min(1.0,ny));
+
+  const papel=$('#selSoftProof').value||'lustre';
+  const q=encodeURIComponent(JSON.stringify(f.ajustes||{}));
+  $('#lupaPop').classList.remove('oculto');
+  $('#lupaInfo').textContent=`🔍 A revelar RAW 16-bit a 100% (1:1) em (${Math.round(nx*100)}%, ${Math.round(ny*100)}%)…`;
+  const url=`/api/lupa/${encodeURIComponent(proj.nome)}/${encodeURIComponent(f.id)}?nx=${nx.toFixed(3)}&ny=${ny.toFixed(3)}&papel=${papel}&aj=${q}&t=${Date.now()}`;
+  const im=$('#imgLupa');
+  im.onload=()=>{$('#lupaInfo').textContent=`🔍 Lupa Real 1:1 (100% · ${f.nome} · Nitidez ${papel})`;};
+  im.onerror=()=>{$('#lupaInfo').textContent='⚠ Não foi possível abrir o ficheiro RAW original neste caminho.';};
+  im.src=url;
+}
+
+async function carregarEstado(){
+  estado=await api('/api/estado');
+  const lc=estado.lightcraft||{}, cfg=estado.config||{};
+  $('#cfgCli').value=cfg.lightcraft_cli||lc.cli_path||'';
+  $('#cfgGui').value=cfg.lightcraft_exe||lc.gui_path||'';
+  $('#cfgLib').value=cfg.lightcraft_library||lc.library_path||'';
+  $('#cfgIccProva').value=cfg.icc_prova_path||'';
+  if(cfg.modelo_gemini) $('#modeloGemini').value=cfg.modelo_gemini;
+  if(cfg.ultima_pasta_fotos && !$('#dirPastaOrigem').value) $('#dirPastaOrigem').value=cfg.ultima_pasta_fotos;
+  if(cfg.ultima_pasta_saida){
+    if(!$('#dirPastaSaida').value) $('#dirPastaSaida').value=cfg.ultima_pasta_saida;
+    if(!$('#expPastaSaida').value) $('#expPastaSaida').value=cfg.ultima_pasta_saida;
+  }
+
+  $('#lcBadge').innerHTML=lc.live_connected?'<span class="tag ok">Ligado em direto</span>'
+    :(lc.cli_ok?'<span class="tag ok">CLI detetado</span>':'<span class="tag m">Modo autónomo</span>');
+  $('#lcLockBadge').innerHTML=lc.library_locked&&!lc.live_connected
+    ?'<span class="tag err">Catálogo aberto no LightCraft</span>'
+    :(lc.live_connected?'<span class="tag ok">Ligado (--control)</span>':'<span class="tag m">Pronto</span>');
+  $('#lcNota').innerHTML=lc.library_locked&&!lc.live_connected
+    ?'Nota: O LightCraft Desktop está aberto. A <b>Exportação Mastering de Impressão</b> funciona normalmente; para mexer na biblioteca do LightCraft, usa "--control".'
+    :'Motor interno 16-bit sempre ativo para exportação direta a 300 DPI Chroma 4:4:4.';
+
+  $('#aiBadge').innerHTML=cfg.gemini_key_definida
+    ?`<span class="tag ok">Gemini pronta (${esc(cfg.gemini_key_fonte)})</span>`
+    :'<span class="tag sky">Modo Local 16-bit</span>';
+  const estInfo=(estado.estilos||{})[estiloAtual];
+  if(estInfo) $('#estiloDesc').textContent=estInfo.desc;
+
+  const r=$('#recentes'); r.innerHTML='';
+  if(!estado.projetos.length) r.innerHTML='<div style="color:var(--dim);font-size:12px;padding:6px 8px">Nenhum lote ainda</div>';
+  for(const p of estado.projetos){
+    const b=document.createElement('button'); b.className='rec';
+    const capa=p.capa?`background-image:url('/thumb/${encodeURIComponent(p.nome)}/${encodeURIComponent(p.capa)}')`:'';
+    b.innerHTML=`<span class="th" style="${capa}"></span><span><span class="nm">${esc(p.nome)}</span><small>${p.total_fotos} fotos · ${p.aplicado?'exportado':'analisado'}</small></span>`;
+    b.onclick=()=>carregarProjeto(p.nome,true);
+    r.appendChild(b);
+  }
+  if(estado.job&&estado.job.ativo) seguirJob();
+}
+
+async function escolherPastaFotos(){
+  pill('À espera da janela…','run');
+  const r=await api('/api/escolher',{tipo:'pasta',titulo:'Pasta com fotografias (.NEF / .ARW / JPEG)'}); pill('Pronto');
+  if(!r.caminho) return;
+  $('#dirPastaOrigem').value=r.caminho;
+  pill('A ler EXIF RAW e câmaras…','run');
+  const f=await api('/api/fotos',{pasta:r.caminho,recursivo:$('#chkRec').checked}); pill('Pronto');
+  if(f.erro||!f.total){toast(f.erro||'Não encontrei fotografias nessa pasta');return;}
+  pastaInfo=f; mostrarPasta();
+}
+
+async function escolherPastaSaida(inputId){
+  pill('Escolher pasta de destino…','run');
+  const atual=$('#'+inputId).value||'';
+  const r=await api('/api/escolher',{tipo:'pasta',campo:'saida',inicial:atual,titulo:'Escolher pasta de destino para guardar as fotos de impressão'});
+  pill('Pronto');
+  if(!r.caminho) return;
+  $('#dirPastaSaida').value=r.caminho;
+  $('#expPastaSaida').value=r.caminho;
+  toast('Pasta de destino definida: '+r.caminho);
+}
+
+async function escolherIccProva(){
+  const r=await api('/api/escolher',{tipo:'ficheiro',filtro:'icc',titulo:'Escolher perfil .ICC do laboratório ou impressora'});
+  if(r.caminho){$('#cfgIccProva').value=r.caminho; await guardarConfig();}
+}
+
+function abrirPastaTexto(inputId){
+  const cam=($('#'+inputId).value||'').trim();
+  if(!cam){toast('Escolhe primeiro uma pasta de destino.');return;}
+  api('/api/abrir',{caminho:cam});
+}
+
+function mostrarPasta(){
+  const f=pastaInfo;
+  $('#fotosBox').classList.remove('oculto');
+  $('#tabFotosCard').classList.remove('oculto');
+  $('#nomeProj').value=f.nome; $('#titulo').textContent=f.nome; $('#subtitulo').textContent=f.pasta;
+  $('#dirPastaOrigem').value=f.pasta;
+  let camChips='';
+  if(f.nikon>0) camChips+=`<span class="chip"><b style="color:var(--gold)">${f.nikon}</b> Nikon Z50 (.NEF)</span>`;
+  if(f.sony>0) camChips+=`<span class="chip"><b style="color:var(--sky)">${f.sony}</b> Sony Alpha 7 IV (.ARW)</span>`;
+  $('#chipsFotos').innerHTML=`<span class="chip"><b>${f.total}</b> fotos</span>${camChips}
+    <span class="chip"><b>${f.stds}</b> JPEG/TIFF</span><span class="chip"><b>${f.grupos}</b> cena(s)</span>`;
+  $('#tabFotos').innerHTML=f.fotos.slice(0,250).map(x=>{
+    const badgeCls=x.perfil_camara==='SONY_A7IV'?'sky':(x.perfil_camara==='NIKON_Z50'?'':'m');
+    const lbl=x.camera_badge||(x.is_raw?'RAW '+x.ext.toUpperCase():x.ext.toUpperCase());
+    return `<tr><td><b>${esc(x.nome)}</b></td>
+      <td><span class="tag ${badgeCls}">${esc(lbl)}</span></td>
+      <td>Cena #${x.grupo}</td><td style="color:var(--mut)">${esc(x.data_str)}</td><td>${x.tamanho_mb} MB</td></tr>`;
+  }).join('');
+  $('#btnAnalisar').disabled=false;
+  $('#anaInfo').textContent=`${f.total} fotografias (${f.nikon} Nikon · ${f.sony} Sony) em ${f.grupos} cena(s) prontas.`;
+  $('#dirResumoInfo').textContent=`${f.total} fotografias prontas em ${f.pasta}. Escolhe a pasta de destino e clica em Converter.`;
+}
+
+async function escolherExe(campo,titulo){
+  const r=await api('/api/escolher',{tipo:'ficheiro',titulo});
+  if(r.caminho){
+    if(campo==='lightcraft_cli') $('#cfgCli').value=r.caminho;
+    else $('#cfgGui').value=r.caminho;
+    await guardarConfig();
+  }
+}
+async function escolherPastaCfg(campo,titulo){
+  const r=await api('/api/escolher',{tipo:'pasta',titulo});
+  if(r.caminho){$('#cfgLib').value=r.caminho;await guardarConfig();}
+}
+async function guardarConfig(){
+  const r=await api('/api/config',{
+    lightcraft_cli:$('#cfgCli').value,
+    lightcraft_exe:$('#cfgGui').value,
+    lightcraft_library:$('#cfgLib').value,
+    icc_prova_path:$('#cfgIccProva').value,
+    modelo_gemini:$('#modeloGemini').value,
+    gemini_api_key:$('#cfgGeminiKey').value,
+  });
+  $('#cfgGeminiKey').value='';
+  if(r.ok){toast('Definições guardadas');await carregarEstado();}
+}
+async function abrirLightCraftLive(){
+  pill('A abrir LightCraft…','run');
+  const r=await api('/api/lightcraft/abrir',{}); pill('Pronto');
+  toast(r.mensagem||'Comando enviado');
+  await carregarEstado();
+}
+
+async function iniciarConversaoDireta(){
+  const origem=($('#dirPastaOrigem').value||'').trim();
+  const saida=($('#dirPastaSaida').value||'').trim();
+  if(!origem){toast('Escolhe primeiro a pasta de origem com as fotografias RAW.');return;}
+  if(!saida){
+    toast('Escolhe primeiro a pasta de saída onde queres guardar as fotos!');
+    await escolherPastaSaida('dirPastaSaida');
+    return;
+  }
+  const r=await api('/api/converter_direto',{
+    pasta:origem,
+    pasta_saida:saida,
+    recursivo:$('#chkRec').checked,
+    opcoes:{
+      camera_mode:$('#dirCamMode').value,
+      formato:$('#dirFormato').value,
+      color_space:$('#dirColorSpace').value,
+      papel:$('#dirPapel').value,
+      tamanho_papel:$('#dirTamPapel').value,
+      ev_global:parseFloat($('#dirEv').value)||0,
+      jpeg_quality:parseInt($('#dirQual').value,10)||100,
+      ignorar_existentes:$('#dirSkip').checked,
+      defringe:$('#dirDefringe').checked,
+    }
+  });
+  if(r.erro){toast(r.erro);return;}
+  seguirJob();
+}
+
+async function iniciarAnalise(){
+  const origem=(pastaInfo&&pastaInfo.pasta)||($('#dirPastaOrigem').value||'').trim();
+  if(!origem) return;
+  const r=await api('/api/analisar',{
+    pasta:origem,
+    projeto:$('#nomeProj').value||(pastaInfo&&pastaInfo.nome)||'Lote_RAW',
+    opcoes:{
+      recursivo:$('#chkRec').checked,
+      camera_mode:$('#anaCamMode').value,
+      modo_ia:$('#modoIA').value,
+      modelo_gemini:$('#modeloGemini').value,
+      estilo:estiloAtual,
+      peso_ia:parseFloat($('#pesoIA').value)/100,
+      coerencia_lote:parseFloat($('#coerencia').value)/100,
+      corrigir_wb:$('#chkWB').checked,
+      proteger_realces:$('#chkRealces').checked,
+      instrucao_extra:$('#instrucaoExtra').value,
+    }
+  });
+  if(r.erro){toast(r.erro);return;}
+  proj={nome:r.projeto}; $('#resAnalise').classList.add('oculto'); seguirJob();
+}
+
+async function exportarProjetoMastering(){
+  if(!proj) return;
+  const saida=($('#expPastaSaida').value||'').trim();
+  if(!saida){
+    toast('Escolhe primeiro a pasta de saída para guardar as fotografias!');
+    await escolherPastaSaida('expPastaSaida');
+    return;
+  }
+  const r=await api('/api/exportar_mastering',{
+    projeto:proj.nome,
+    pasta_saida:saida,
+    opcoes_export:{
+      formato:$('#mstFmt').value,
+      color_space:$('#mstCS').value,
+      papel:$('#mstPapel').value,
+      tamanho_papel:$('#selTamPPI').value||'20x30',
+      long_edge:parseInt($('#mstSize').value,10)||0,
+      jpeg_quality:100,
+      xmp_ao_lado:$('#chkXmpLado').checked,
+      defringe:true,
+    }
+  });
+  if(r.erro){toast(r.erro);return;}
+  seguirJob();
+}
+
+async function exportarUmaFotoMastering(){
+  if(!proj||!selId) return;
+  await guardarFotoAtual(false);
+  let saida=($('#expPastaSaida').value||$('#dirPastaSaida').value||'').trim();
+  if(!saida){
+    await escolherPastaSaida('expPastaSaida');
+    saida=($('#expPastaSaida').value||'').trim();
+    if(!saida) return;
+  }
+  const r=await api('/api/exportar_mastering',{
+    projeto:proj.nome,
+    foto_id:selId,
+    pasta_saida:saida,
+    opcoes_export:{
+      formato:$('#mstFmt').value||'jpg',
+      color_space:$('#mstCS').value||'sRGB',
+      papel:$('#selSoftProof').value||$('#mstPapel').value||'lustre',
+      tamanho_papel:$('#selTamPPI').value||'20x30',
+      jpeg_quality:100,
+      xmp_ao_lado:$('#chkXmpLado').checked,
+    }
+  });
+  if(r.erro){toast(r.erro);return;}
+  toast('A exportar fotografia a 16-bit → 300 DPI 4:4:4…');
+  seguirJob();
+}
+
+async function aplicarLote(){
+  if(!proj) return;
+  const saida=($('#expPastaSaida').value||'').trim();
+  const r=await api('/api/aplicar',{
+    projeto:proj.nome,
+    modo_destino:$('#modoDestino').value,
+    opcoes_export:{
+      formato:$('#mstFmt').value,
+      long_edge:parseInt($('#mstSize').value,10)||0,
+      pasta_saida:saida,
+      xmp_ao_lado:$('#chkXmpLado').checked,
+    }
+  });
+  if(r.erro){toast(r.erro);return;}
+  seguirJob();
+}
+
+function seguirJob(){
+  clearInterval(polling);
+  polling=setInterval(async()=>{
+    const j=await api('/api/job');
+    let box=$('#progA'), log=$('#logA');
+    if(j.tipo==='direto'){box=$('#progDir'); log=$('#logDir');}
+    else if(j.tipo==='aplicar'||j.tipo==='mastering'){box=$('#progAp'); log=$('#logAp');}
+
+    box.classList.remove('oculto');
+    box.querySelector('.barra i').style.width=j.progresso+'%';
+    box.querySelector('.et').textContent=j.erro?('⚠ '+j.erro):j.etapa;
+    box.querySelector('.pc').textContent=j.ativo?Math.round(j.progresso)+'% · '+j.segundos+'s':j.segundos+'s';
+    log.textContent=j.linhas.join('\n');
+    log.scrollTop=log.scrollHeight;
+
+    $('#btnAnalisar').disabled=j.ativo||!pastaInfo;
+    $('#btnConverterDireto').disabled=j.ativo;
+    $('#btnMastering').disabled=j.ativo;
+    $('#btnAplicar').disabled=j.ativo;
+
+    if(j.ativo){pill(j.etapa||'A processar…','run');return;}
+    clearInterval(polling);
+    if(j.erro){pill('Erro','');toast(j.erro);log.classList.add('on');return;}
+    pill('Concluído','ok');
+    if(j.tipo==='direto'){
+      toast('Conversão para impressão concluída! (300 DPI · Chroma 4:4:4 · ICC)');
+    }else if(j.tipo==='mastering'){
+      toast('Exportação Mastering de impressão concluída!');
+      await carregarProjeto(j.projeto, false);
+    }else if(j.tipo==='aplicar'){
+      toast('Envio para o LightCraft concluído!');
+      await carregarProjeto(j.projeto, false);
+    }else{
+      toast('Análise concluída sobre RAW calibrado! Revê no Darkroom.');
+      await carregarProjeto(j.projeto, true);
+    }
+    await carregarEstado();
+  },600);
+}
+
+async function carregarProjeto(nome,mudarAba){
+  if(!nome) return;
+  const p=await api('/api/projeto/'+encodeURIComponent(nome));
+  if(p.erro){toast(p.erro);return;}
+  proj=p;
+  $('#titulo').textContent=p.nome;
+  $('#subtitulo').textContent=`${(p.fotos||[]).length} fotos · ${p.pasta_fotos}`;
+  if(!pastaInfo){
+    pastaInfo={pasta:p.pasta_fotos,nome:p.nome,total:(p.fotos||[]).length,grupos:(p.resumo||{}).grupos||1,nikon:0,sony:0};
+    $('#nomeProj').value=p.nome;
+    $('#dirPastaOrigem').value=p.pasta_fotos;
+    $('#btnAnalisar').disabled=false;
+    $('#anaInfo').textContent=`${pastaInfo.total} fotografias (${p.pasta_fotos})`;
+  }
+  $$('#nav button').forEach(b=>b.classList.remove('feito'));
+  $('#nav button[data-s=projeto]').classList.add('feito');
+  $('#nav button[data-s=analise]').classList.add('feito');
+  if(p.ultimo_apply) $('#nav button[data-s=aplicar]').classList.add('feito');
+
+  mostrarResumoAnalise(p);
+  $('#revVazio').classList.add('oculto'); $('#revBox').classList.remove('oculto');
+  $('#apVazio').classList.add('oculto'); $('#apBox').classList.remove('oculto');
+  $('#chipsAplicar').innerHTML=`<span class="chip"><b>${(p.fotos||[]).length}</b> fotos no projeto</span>
+    <span class="chip"><b>${(p.fotos||[]).filter(x=>x.aplicado).length}</b> já exportadas</span>
+    ${p.ultimo_apply?`<span class="chip">Última saída: <b>${esc(p.ultimo_apply.em)}</b></span>`:''}`;
+
+  if(!selId || !(p.fotos||[]).some(x=>x.id===selId)) selId=(p.fotos[0]||{}).id||null;
+  desenharListaFotos();
+  if(selId) selecionarFoto(selId);
+  if(mudarAba) ir('revisao');
+}
+
+function mostrarResumoAnalise(p){
+  const fotos=p.fotos||[]; if(!fotos.length) return;
+  const avg=(k)=>fotos.reduce((s,f)=>s+((f.ajustes||{})[k]||0),0)/fotos.length;
+  const nIA=fotos.filter(f=>f.fonte_analise==='hibrido'||f.fonte_analise==='gemini').length;
+  const el=$('#resAnalise'); el.classList.remove('oculto');
+  el.innerHTML=`<div class="grid g4">
+    <div class="card stat"><div class="v">${fotos.length}</div><div class="l">Fotos calibradas</div></div>
+    <div class="card stat"><div class="v" style="color:var(--gold)">${avg('light.exposure')>=0?'+':''}${avg('light.exposure').toFixed(2)} EV</div><div class="l">Ajuste médio EV</div></div>
+    <div class="card stat"><div class="v">${avg('light.highlights').toFixed(0)} / +${Math.max(0,avg('light.shadows')).toFixed(0)}</div><div class="l">Realces / Sombras</div></div>
+    <div class="card stat"><div class="v">${nIA}/${fotos.length}</div><div class="l">Com Gemini Vision</div></div>
+  </div>
+  <div class="linha" style="margin-top:14px"><button class="btn p" onclick="ir('revisao')">Abrir Darkroom (Antes / Depois &amp; Lupa 1:1) →</button>
+    <button class="btn" onclick="ir('aplicar')">Ir direto para Exportar Impressão →</button></div>`;
+}
+
+function desenharListaFotos(){
+  if(!proj) return;
+  const q=($('#filtroFoto').value||'').toLowerCase().trim();
+  const fotos=(proj.fotos||[]).filter(f=>!q||f.nome.toLowerCase().includes(q)||(f.cena||'').toLowerCase().includes(q)||(f.camara_modelo||'').toLowerCase().includes(q));
+  $('#listaFotos').innerHTML=fotos.map(f=>{
+    const ev=(f.ajustes||{})['light.exposure']||0;
+    const th=f.thumb?`/thumb/${encodeURIComponent(proj.nome)}/${encodeURIComponent(f.thumb)}`:'';
+    const camShort=f.perfil_camara==='SONY_A7IV'?'A7 IV':(f.perfil_camara==='NIKON_Z50'?'Z50':'');
+    return `<button class="fitem ${f.id===selId?'on':''}" onclick="selecionarFoto('${esc(f.id)}')">
+      <img src="${th}" loading="lazy">
+      <div>
+        <div class="fn">${esc(f.nome)}</div>
+        <small>${camShort?'<b>'+camShort+'</b> · ':''}${f.cena?esc(f.cena)+' · ':''}${ev>=0?'+':''}${ev.toFixed(2)} EV ${f.aplicado?'· ✓':''}</small>
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function fotoAtual(){return (proj&&proj.fotos||[]).find(f=>f.id===selId)||null;}
+
+function selecionarFoto(id){
+  selId=id; fecharLupa(); desenharListaFotos();
+  const f=fotoAtual(); if(!f) return;
+  $('#selNome').textContent=f.nome+(f.cena?` · ${f.cena}`:'');
+  $('#selDiag').textContent=f.diagnostico||'';
+  desenharChipsFoto(f, null);
+  if(f.thumb) $('#imgAntes').src=`/thumb/${encodeURIComponent(proj.nome)}/${encodeURIComponent(f.thumb)}`;
+  desenharSliders(f.ajustes||{});
+  atualizarPreviewAtual();
+  atualizarSplit();
+}
+
+function desenharChipsFoto(f, ppiObj){
+  let html='';
+  if(f.camera_badge){
+    const cls=f.perfil_camara==='SONY_A7IV'?'sky':(f.perfil_camara==='NIKON_Z50'?'':'m');
+    html+=`<span class="tag ${cls}" style="padding:5px 9px;font-size:11.8px">${esc(f.camera_badge)}</span>`;
+  }
+  if(f.kelvin_estimado>0) html+=`<span class="chip">Luz <b>~${f.kelvin_estimado}K</b></span>`;
+  if(f.largura>0&&f.altura>0) html+=`<span class="chip"><b>${f.largura}×${f.altura}</b> px</span>`;
+  if(ppiObj&&ppiObj.ppi){
+    html+=`<span class="tag ${ppiObj.classe}" style="padding:5px 9px;font-size:11.8px">${ppiObj.ppi} PPI · ${esc(ppiObj.qualidade)}</span>`;
+    const av=$('#avisoCortePPI');
+    if(ppiObj.aviso_corte){av.textContent='⚠ '+ppiObj.aviso_corte; av.classList.remove('oculto');}
+    else av.classList.add('oculto');
+  }
+  $('#selMetricas').innerHTML=html;
+}
+
+function desenharSliders(aj){
+  const box=$('#slidersBox'); box.innerHTML='';
+  for(const s of SLIDERS){
+    const v=Number(aj[s.k]??0);
+    const w=document.createElement('div'); w.className='campo';
+    w.innerHTML=`<div class="top"><span>${s.t}</span><em>${s.f(v)}</em></div>
+      <input type="range" min="${s.min}" max="${s.max}" step="${s.st}" value="${v}">`;
+    const inp=w.querySelector('input'), em=w.querySelector('em');
+    inp.oninput=()=>{
+      const nv=parseFloat(inp.value);
+      em.textContent=s.f(nv);
+      const f=fotoAtual();
+      if(f){
+        f.ajustes[s.k]=nv;
+        clearTimeout(prevTimer);
+        prevTimer=setTimeout(()=>atualizarPreviewAtual(),110);
+      }
+    };
+    inp.ondblclick=()=>{
+      inp.value=0; em.textContent=s.f(0);
+      const f=fotoAtual(); if(f){f.ajustes[s.k]=0; atualizarPreviewAtual();}
+    };
+    box.appendChild(w);
+  }
+}
+
+function atualizarPreviewAtual(){
+  const f=fotoAtual(); if(!proj||!f) return;
+  const q=encodeURIComponent(JSON.stringify(f.ajustes||{}));
+  const papel=$('#selSoftProof').value||'';
+  const z=zebrasOn?'1':'0';
+  $('#imgDepois').src=`/preview/${encodeURIComponent(proj.nome)}/${encodeURIComponent(f.id)}?aj=${q}&papel=${papel}&zebras=${z}&t=${Date.now()}`;
+  atualizarHistogramaAtual();
+}
+
+async function atualizarHistogramaAtual(){
+  const f=fotoAtual(); if(!proj||!f) return;
+  const q=encodeURIComponent(JSON.stringify(f.ajustes||{}));
+  const tam=$('#selTamPPI').value||'20x30';
+  const r=await api(`/api/histograma/${encodeURIComponent(proj.nome)}/${encodeURIComponent(f.id)}?aj=${q}&tam=${tam}`);
+  if(r.histograma) desenharCanvasHistograma(r.histograma);
+  if(r.ppi) desenharChipsFoto(f, r.ppi);
+}
+
+function desenharCanvasHistograma(h){
+  const cv=$('#cvHist'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Linhas guia de quartos tonais
+  ctx.strokeStyle='rgba(255,255,255,0.06)';
+  ctx.lineWidth=1;
+  for(const x of [0.25,0.5,0.75]){ctx.beginPath();ctx.moveTo(W*x,0);ctx.lineTo(W*x,H);ctx.stroke();}
+
+  const drawCurve=(arr,fill,stroke)=>{
+    if(!arr||!arr.length) return;
+    const n=arr.length;
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for(let i=0;i<n;i++){
+      const x=(i/(n-1))*W;
+      const y=H-(arr[i]/100)*(H-6);
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.fillStyle=fill; ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=1.25; ctx.stroke();
+  };
+
+  drawCurve(h.r,'rgba(255,95,86,0.22)','rgba(255,110,100,0.78)');
+  drawCurve(h.g,'rgba(84,224,155,0.20)','rgba(84,224,155,0.75)');
+  drawCurve(h.b,'rgba(88,184,255,0.22)','rgba(88,184,255,0.78)');
+  drawCurve(h.luma,'rgba(255,255,255,0.14)','rgba(245,247,250,0.88)');
+
+  $('#hPretos').textContent=`Sombras <4: ${h.clip_pretos_pct}%`;
+  $('#hPretos').style.color=h.clip_pretos_pct>2.5?'#58b8ff':'';
+  $('#hMed').textContent=`Luz: ${h.luma_mediana_pct}%`;
+  $('#hBrancos').textContent=`Brancos >253: ${h.clip_brancos_pct}%`;
+  $('#hBrancos').style.color=h.clip_brancos_pct>0.5?'#ff756b':'';
+}
+
+function zerarSlidersCamara(){
+  const f=fotoAtual(); if(!f) return;
+  const z={}; for(const s of SLIDERS) z[s.k]=0;
+  f.ajustes=z;
+  desenharSliders(f.ajustes); atualizarPreviewAtual();
+  toast('Sliders a zero: apenas calibração natural pura da câmara.');
+}
+
+function reporFotoAI(){
+  const f=fotoAtual(); if(!f) return;
+  const base=Object.keys(f.ajustes_ia||{}).length?f.ajustes_ia:f.ajustes_locais;
+  f.ajustes={...base};
+  desenharSliders(f.ajustes); atualizarPreviewAtual();
+  toast('Sugestão AI reposta');
+}
+
+async function guardarFotoAtual(paraGrupo){
+  const f=fotoAtual(); if(!f||!proj) return;
+  const r=await api('/api/foto/ajustes',{projeto:proj.nome,foto_id:f.id,ajustes:f.ajustes,grupo:paraGrupo});
+  if(r.ok){
+    if(paraGrupo){
+      (proj.fotos||[]).forEach(x=>{if(x.grupo===f.grupo) x.ajustes={...r.ajustes};});
+      toast(`Ajustes copiados para ${r.atualizadas} fotos da Cena #${f.grupo}`);
+    }else toast('Ajustes guardados (duplo clique num slider repõe 0)');
+    desenharListaFotos();
+  }
+}
+
+function abrirProjetoSub(sub){if(proj) api('/api/abrir',{projeto:proj.nome,sub});}
+
+carregarEstado();
+setInterval(()=>fetch('/api/ping').catch(()=>{}),15000);
+</script>
+</body>
+</html>
